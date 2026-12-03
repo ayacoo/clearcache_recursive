@@ -1,12 +1,12 @@
 {
 	"name": "ayacoo/clearcache-recursive",
 	"description": "ClearCache Recursive - Adds the option in the backend for editors to be able to delete the cache recursively.",
-	"version": "4.0.0",
+	"version": "4.1.0",
 	"license": "proprietary",
 	"type": "typo3-cms-extension",
 	"require": {
-		"php": ">=8.2 < 8.6",
-		"typo3/cms-core": "^14.3"
+		"php": ">=8.2 < 8.7",
+		"typo3/cms-core": "^14.3.6"
 	},
 	"autoload": {
 		"psr-4": {
