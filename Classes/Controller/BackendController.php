@@ -40,11 +40,8 @@ class BackendController
         $ajaxCall = (int)($request->getQueryParams()['ajax'] ?? $request->getParsedBody()['ajax'] ?? 0);
 
         if ($pageUid > 0) {
-            $title = $this->getLanguageService()->sL('clearcache_recursive.messages:clearcache.message.title');
-            $message = $this->getLanguageService()->sL('clearcache_recursive.messages:clearcache.message.description');
-
             $pageUidList = $this->queryGenerator->getTreeList($pageUid, 99);
-            $pages = GeneralUtility::intExplode(',', $pageUidList, true) ?? [];
+            $pages = GeneralUtility::intExplode(',', $pageUidList, true);
             if (!empty($pages)) {
                 $permissionClause = $this->getBackendUser()->getPagePermsClause(Permission::PAGE_SHOW);
                 $this->dataHandler->start([], []);
@@ -63,10 +60,10 @@ class BackendController
 
 
             if ($ajaxCall === 0) {
-                $title = $this->getLanguageService()->sL('LLL:EXT:clearcache_recursive/Resources/Private/Language/locallang.xlf:clearcache.message.title');
-                $message = $this->getLanguageService()->sL('LLL:EXT:clearcache_recursive/Resources/Private/Language/locallang.xlf:clearcache.message.description');
+                $title = $this->getLanguageService()->sL('clearcache_recursive.messages:clearcache.message.title');
+                $message = $this->getLanguageService()->sL('clearcache_recursive.messages:clearcache.message.description');
 
-                $message = GeneralUtility::makeInstance(FlashMessage::class,
+                $flashMessage = GeneralUtility::makeInstance(FlashMessage::class,
                     $message,
                     $title,
                     ContextualFeedbackSeverity::OK,
@@ -75,7 +72,7 @@ class BackendController
 
                 $flashMessageService = GeneralUtility::makeInstance(FlashMessageService::class);
                 $messageQueue = $flashMessageService->getMessageQueueByIdentifier();
-                $messageQueue->addMessage($message);
+                $messageQueue->addMessage($flashMessage);
             }
         }
 
