@@ -12,6 +12,7 @@ use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Localization\LanguageService;
+use TYPO3\CMS\Core\Utility\MathUtility;
 
 class ModifyButtonBarEventListener
 {
@@ -31,7 +32,8 @@ class ModifyButtonBarEventListener
         $request = $GLOBALS['TYPO3_REQUEST'];
         $buttons = $event->getButtons();
         $pageUid = ($request->getQueryParams()['id'] ?? $request->getParsedBody()['id'] ?? 0);
-        if ($pageUid > 0) {
+        // Other modules use "id" for different identifiers, e.g. "1:/user_upload/" in the file list
+        if (MathUtility::canBeInterpretedAsInteger($pageUid) && (int)$pageUid > 0) {
             $button = $this->makeCacheButton((int) $pageUid);
             if (!isset($buttons[ButtonBar::BUTTON_POSITION_RIGHT][1])) {
                 $buttons[ButtonBar::BUTTON_POSITION_RIGHT][1] = [];
