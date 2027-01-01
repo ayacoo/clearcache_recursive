@@ -47,10 +47,15 @@ class BackendController
         $ajaxCall = (int)($request->getQueryParams()['ajax'] ?? $request->getParsedBody()['ajax'] ?? 0);
 
         if ($pageUid > 0) {
+            // Check the requested page first, so the page tree is not resolved for pages the user cannot access
+            $permissionClause = $backendUser->getPagePermsClause(Permission::PAGE_SHOW);
+            if (BackendUtility::readPageAccess($pageUid, $permissionClause) === false) {
+                return new JsonResponse(['success' => false, 'error' => 'Permission denied'], 403);
+            }
+
             $pageUidList = $this->queryGenerator->getTreeList($pageUid, 99);
             $pages = GeneralUtility::intExplode(',', $pageUidList, true) ?? [];
             if (!empty($pages)) {
-                $permissionClause = $this->getBackendUser()->getPagePermsClause(Permission::PAGE_SHOW);
                 $this->dataHandler->start([], []);
 
                 foreach ($pages as $singlePageUid) {
